@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+
+# VS Code local settings
+.vscode/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Private runtime Registry data
+data/baselines/
+data/snapshots/
+
+# Runtime logs and generated reports
+logs/
+reports/

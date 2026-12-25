@@ -1,0 +1,97 @@
+{
+  "project_name": "Windows Registry Change Monitoring System",
+  "schema_version": "1.0",
+  "monitoring": {
+    "polling_interval_seconds": 2.0,
+    "default_cycles": 3,
+    "continuous_default": false,
+    "stop_on_interrupt": true
+  },
+  "paths": {
+    "baseline_file": "data/baselines/trusted_baseline.json",
+    "previous_snapshot_file": "data/snapshots/previous_snapshot.json",
+    "log_dir": "logs",
+    "report_dir": "reports"
+  },
+  "logging": {
+    "level": "INFO",
+    "console_alerts": true,
+    "structured_log_file": "registry_events.jsonl",
+    "application_log_file": "application.log",
+    "error_log_file": "errors.log"
+  },
+  "alerting": {
+    "enable_duplicate_suppression": true,
+    "minimum_console_severity": "Informational"
+  },
+  "reporting": {
+    "generate_json": true,
+    "generate_text": true,
+    "generate_csv": true
+  },
+  "targets": [
+    {
+      "hive": "HKEY_CURRENT_USER",
+      "key_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "category": "Autorun",
+      "enabled": true,
+      "description": "Current user startup Run entries (read-only)."
+    },
+    {
+      "hive": "HKEY_CURRENT_USER",
+      "key_path": "Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce",
+      "category": "Autorun",
+      "enabled": true,
+      "description": "Current user one-time startup RunOnce entries (read-only)."
+    },
+    {
+      "hive": "HKEY_LOCAL_MACHINE",
+      "key_path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "category": "Autorun",
+      "enabled": true,
+      "description": "Machine-wide startup Run entries (read-only)."
+    },
+    {
+      "hive": "HKEY_LOCAL_MACHINE",
+      "key_path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce",
+      "category": "Autorun",
+      "enabled": true,
+      "description": "Machine-wide one-time startup RunOnce entries (read-only)."
+    },
+    {
+      "hive": "HKEY_LOCAL_MACHINE",
+      "key_path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "category": "Shell",
+      "enabled": true,
+      "description": "Windows logon shell and userinit configuration (read-only)."
+    },
+    {
+      "hive": "HKEY_LOCAL_MACHINE",
+      "key_path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "category": "SecurityPolicy",
+      "enabled": true,
+      "description": "System security policy values such as UAC settings (read-only)."
+    },
+    {
+      "hive": "HKEY_LOCAL_MACHINE",
+      "key_path": "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile",
+      "category": "Firewall",
+      "enabled": true,
+      "description": "Windows Firewall standard profile status (read-only)."
+    },
+    {
+      "hive": "HKEY_LOCAL_MACHINE",
+      "key_path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+      "category": "SecurityTool",
+      "enabled": true,
+      "description": "Microsoft Defender policy settings (may not exist or require higher read privileges)."
+    },
+    {
+      "hive": "HKEY_LOCAL_MACHINE",
+      "key_path": "SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest",
+      "category": "Privilege",
+      "enabled": false,
+      "description": "Example optional credential/security provider setting (disabled by default)."
+    }
+  ]
+}

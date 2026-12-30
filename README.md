@@ -374,13 +374,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Disclaimer
-
-This project is intended solely for **educational, authorized defensive monitoring, and endpoint-integrity verification** on systems you own or have explicit permission to inspect. Do not commit generated snapshots, logs, or reports from your personal computer to a public GitHub repository (`.gitignore` already excludes them by default).
-
----
-
-## Project Screenshots
+## 17. Project Screenshots
 
 ### 1. Integrity Verification
 Verifies the trusted registry baseline and identifies changes.
@@ -401,3 +395,11 @@ Demonstrates detection of a simulated high-severity registry change.
 Displays the overall synthetic demonstration results.
 
 ![Demo Summary](docs/screenshots/04-demo-summary.png)
+
+---
+
+## Disclaimer
+
+This project is intended solely for **educational, authorized defensive monitoring, and endpoint-integrity verification** on systems you own or have explicit permission to inspect. Do not commit generated snapshots, logs, or reports from your personal computer to a public GitHub repository (`.gitignore` already excludes them by default).
+
+---

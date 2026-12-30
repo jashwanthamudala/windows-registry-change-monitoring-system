@@ -24,6 +24,7 @@ A beginner-friendly, **read-only**, defensive cybersecurity toolkit written in P
 14. [Future Enhancements](#14-future-enhancements)
 15. [Automated Testing](#15-automated-testing)
 16. [Additional Documentation](#16-additional-documentation)
+17. [Project Screenshots](#17-project-screenshots)
 
 ---
 
